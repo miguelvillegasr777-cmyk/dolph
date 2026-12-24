@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dolphin Pay - Official Token on Arbitrum</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 50px 20px; }
+    .card { max-width: 520px; margin: auto; background: #1e293b; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    img { width: 64px; height: 64px; margin-bottom: 12px; }
+    code { display: block; background: #0f172a; padding: 10px; border-radius: 8px; word-break: break-all; margin: 12px 0; color: #38bdf8; }
+    button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #1d4ed8; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="logo.svg" alt="Dolphin Pay Logo">
+    <h1>Dolphin Pay</h1>
+    <p>ERC-20 payment token deployed on the Arbitrum One network for fast, low-cost peer-to-peer digital payments and decentralized liquidity.</p>
+    <p><strong>Contract Address (Arbitrum One):</strong></p>
+    <code>0x1725F02d3B98A4e38793b2c38bF0ac1A2b2C9a36</code>
+    <p><strong>Official Contact:</strong> <a href="mailto:miguelvillegasr777@gmail.com">miguelvillegasr777@gmail.com</a></p>
+    <button onclick="addToken()">Add Dolphin Pay to MetaMask</button>
+  </div>
+  <script>
+    async function addToken() {
+      if (!window.ethereum) return alert("Please install MetaMask first.");
+      await window.ethereum.request({
+        method: 'wallet_watchAsset',
+        params: {
+          type: 'ERC20',
+          options: {
+            address: 'TU_DIRECCION_DE_CONTRATO',
+            symbol: 'DOLPH',
+            decimals: 18,
+            image: 'https://raw.githubusercontent.com/miguelvillegasr777-cmyk/dolph/refs/heads/main/logo.svg'
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
